@@ -1,0 +1,183 @@
+/* Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Nature-themed background with butterflies */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: url('https://cdn.pixabay.com/photo/2017/08/30/07/52/butterflies-2692543_1280.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Root container */
+#root, .app-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem 1rem;
+  min-height: 100vh;
+  width: 100%;
+  backdrop-filter: blur(3px);
+}
+
+/* Navbar */
+.navbar {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0;
+  background-color: #28a745;
+  z-index: 3;
+}
+
+.navbar-brand {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: white;
+  margin: 0;
+}
+
+/* Card layout with glassmorphism */
+.glass-card, .card {
+  background: rgba(255, 255, 255, 0.85);
+  color: #333;
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 2rem;
+  transition: transform 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* Inputs */
+.form-control {
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+/* Submit Button */
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-outline-light {
+  width: 100%;
+  border-radius: 0.5rem;
+  font-weight: bold;
+  padding: 0.75rem;
+  background-color: #28a745 !important;
+  color: #fff !important;
+  border: none !important;
+  transition: background-color 0.3s ease;
+}
+
+.btn-outline-light:hover {
+  background-color: #218838 !important;
+  color: white !important;
+}
+
+/* Alert styling */
+.alert {
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+}
+
+/* Logo or icon animation */
+.logo {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Floating animation effect */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* Table styles */
+.table {
+  font-size: 0.95rem;
+}
+
+.table thead th {
+  background-color: #28a745;
+  color: white;
+}
+
+.table td {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #333;
+}
+
+/* Falling leaves animation */
+.leaf {
+  position: fixed;
+  top: -100px;
+  width: 40px;
+  height: 40px;
+  background-image: url('https://cdn-icons-png.flaticon.com/512/415/415682.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  animation: fall linear infinite;
+  z-index: 0;
+  opacity: 0.7;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Media Queries */
+@media (max-width: 576px) {
+  .card {
+    padding: 1.5rem;
+  }
+
+  .table-responsive {
+    font-size: 0.85rem;
+  }
+
+  .navbar-brand {
+    font-size: 1.5rem;
+  }
+
+  .glass-card, .card {
+    width: 95%;
+    padding: 1rem;
+  }
+
+  .form-control {
+    font-size: 0.9rem;
+    padding: 0.6rem;
+  }
+
+  .btn-outline-light {
+    font-size: 0.9rem;
+    padding: 0.6rem;
+  }
+}

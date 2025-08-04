@@ -1,0 +1,59 @@
+{
+    "logGroups": [
+        {
+            "logGroupName": "/aws-glue/crawlers",
+            "creationTime": 1749224772124,
+            "metricFilterCount": 0,
+            "arn": "arn:aws:logs:us-west-2:850995580187:log-group:/aws-glue/crawlers:*",
+            "storedBytes": 0,
+            "logGroupClass": "STANDARD",
+            "logGroupArn": "arn:aws:logs:us-west-2:850995580187:log-group:/aws-glue/crawlers"
+        },
+        {
+            "logGroupName": "/aws/lambda/AgrotrackIacStack-AgroTrackLambdaFB3BDA0D-h5aEmTqyhoXE",
+            "creationTime": 1750861084771,
+            "retentionInDays": 731,
+            "metricFilterCount": 0,
+            "arn": "arn:aws:logs:us-west-2:850995580187:log-group:/aws/lambda/AgrotrackIacStack-AgroTrackLambdaFB3BDA0D-h5aEmTqyhoXE:*",
+            "storedBytes": 0,
+            "logGroupClass": "STANDARD",
+            "logGroupArn": "arn:aws:logs:us-west-2:850995580187:log-group:/aws/lambda/AgrotrackIacStack-AgroTrackLambdaFB3BDA0D-h5aEmTqyhoXE"
+        },
+        {
+            "logGroupName": "/aws/lambda/MediliteSymptomChecker",
+            "creationTime": 1749805883682,
+            "metricFilterCount": 0,
+            "arn": "arn:aws:logs:us-west-2:850995580187:log-group:/aws/lambda/MediliteSymptomChecker:*",
+            "storedBytes": 0,
+            "logGroupClass": "STANDARD",
+            "logGroupArn": "arn:aws:logs:us-west-2:850995580187:log-group:/aws/lambda/MediliteSymptomChecker"
+        },
+        {
+            "logGroupName": "/aws/lambda/SubmitFeedback",
+            "creationTime": 1749293132213,
+            "metricFilterCount": 0,
+            "arn": "arn:aws:logs:us-west-2:850995580187:log-group:/aws/lambda/SubmitFeedback:*",
+            "storedBytes": 0,
+            "logGroupClass": "STANDARD",
+            "logGroupArn": "arn:aws:logs:us-west-2:850995580187:log-group:/aws/lambda/SubmitFeedback"
+        },
+        {
+            "logGroupName": "/aws/lambda/kinesisDataGenerator",
+            "creationTime": 1748973798783,
+            "metricFilterCount": 0,
+            "arn": "arn:aws:logs:us-west-2:850995580187:log-group:/aws/lambda/kinesisDataGenerator:*",
+            "storedBytes": 0,
+            "logGroupClass": "STANDARD",
+            "logGroupArn": "arn:aws:logs:us-west-2:850995580187:log-group:/aws/lambda/kinesisDataGenerator"
+        },
+        {
+            "logGroupName": "/aws/lambda/smartImageResizer",
+            "creationTime": 1750508074376,
+            "metricFilterCount": 0,
+            "arn": "arn:aws:logs:us-west-2:850995580187:log-group:/aws/lambda/smartImageResizer:*",
+            "storedBytes": 0,
+            "logGroupClass": "STANDARD",
+            "logGroupArn": "arn:aws:logs:us-west-2:850995580187:log-group:/aws/lambda/smartImageResizer"
+        }
+    ]
+}
