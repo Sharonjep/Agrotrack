@@ -1,12 +1,32 @@
-# Ignore dependencies and builds
+# Python
+*.pkl
+__pycache__/
+*.pyc
+*.pyo
+
+# Node
 node_modules/
-dist/
+package-lock.json
+
+# AWS/CDK
+cdk.out/
+*.zip
+*.json
+output.json
+outputs.json
+
+# Build folders
 build/
-.parcel-cache/
+dist/
+lambda_build/
+bda_build/
 
-# Ignore local env files
-.env
-.DS_Store
-
-# Ignore logs and temp
+# Logs
+logs/
 *.log
+
+# Env
+.env
+
+# Tests
+tests/
