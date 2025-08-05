@@ -1,10 +1,12 @@
-*.swp
-package-lock.json
-__pycache__
-.pytest_cache
-.venv
-*.egg-info
+# Ignore dependencies and builds
+node_modules/
+dist/
+build/
+.parcel-cache/
 
-# CDK asset staging directory
-.cdk.staging
-cdk.out
+# Ignore local env files
+.env
+.DS_Store
+
+# Ignore logs and temp
+*.log

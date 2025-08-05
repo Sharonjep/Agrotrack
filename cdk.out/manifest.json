@@ -1,0 +1,649 @@
+{
+  "version": "44.0.0",
+  "artifacts": {
+    "AgrotrackIacStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "AgrotrackIacStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "AgrotrackIacStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://unknown-account/unknown-region",
+      "properties": {
+        "templateFile": "AgrotrackIacStack.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/912c35bdf49df864c03c05bcaa8bdea2adcb25b5ac97e9204067f1bd4f90cb4b.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "AgrotrackIacStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-lookup-role-${AWS::AccountId}-${AWS::Region}",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "AgrotrackIacStack.assets"
+      ],
+      "metadata": {
+        "/AgrotrackIacStack/AgroTrackUserPool": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "accountRecovery": 2,
+              "autoVerify": {
+                "email": true
+              },
+              "passwordPolicy": {
+                "minLength": "*",
+                "requireDigits": true,
+                "requireLowercase": true,
+                "requireSymbols": false,
+                "requireUppercase": true
+              },
+              "selfSignUpEnabled": true,
+              "signInAliases": {
+                "email": true,
+                "username": true
+              },
+              "userPoolName": "*"
+            }
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackUserPool/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackUserPool6E0E4FA6"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackUserPoolClient": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "generateSecret": false,
+              "userPool": "*"
+            }
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackUserPoolClient/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackUserPoolClientC09E1F2B"
+          }
+        ],
+        "/AgrotrackIacStack/AgroSensorData": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "partitionKey": {
+                "name": "*",
+                "type": "S"
+              },
+              "sortKey": {
+                "name": "*",
+                "type": "S"
+              },
+              "removalPolicy": "destroy"
+            }
+          }
+        ],
+        "/AgrotrackIacStack/AgroSensorData/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroSensorDataE4ABD15E"
+          }
+        ],
+        "/AgrotrackIacStack/AgroSensorData/ScalingRole": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackLambda": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "environment": "*",
+              "code": "*",
+              "handler": "*",
+              "runtime": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addEnvironment": [
+                "*",
+                "*"
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addEnvironment": [
+                "*",
+                "*"
+              ]
+            }
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackLambda/ServiceRole": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "assumedBy": {
+                "principalAccount": "*",
+                "assumeRoleAction": "*"
+              },
+              "managedPolicies": [
+                {
+                  "managedPolicyArn": "*"
+                }
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "attachInlinePolicy": [
+                "*"
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "attachInlinePolicy": [
+                "*"
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToPrincipalPolicy": [
+                {}
+              ]
+            }
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackLambda/ServiceRole/ImportServiceRole": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackLambda/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackLambdaServiceRole63BB5DB9"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackLambda/ServiceRole/DefaultPolicy": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "attachToRole": [
+                "*"
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "attachToRole": [
+                "*"
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addStatements": [
+                {}
+              ]
+            }
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackLambda/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackLambdaServiceRoleDefaultPolicy372CEB63"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackLambda/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackLambdaFB3BDA0D"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackLambda/LogGroup": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "logGroupName": "*"
+            }
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackLambda/LogGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackLambdaLogGroup7ED2FBFC"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "defaultCorsPreflightOptions": {
+                "allowOrigins": "*",
+                "allowMethods": "*"
+              },
+              "restApiName": "*"
+            }
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIF1D861D9"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Deployment": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "description": "*",
+              "api": "*",
+              "retainDeployments": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToLogicalId": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToLogicalId": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToLogicalId": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToLogicalId": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToLogicalId": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToLogicalId": [
+                {}
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addToLogicalId": [
+                {}
+              ]
+            }
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Deployment/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIDeployment1A64D6CD3236394f9eb6ffc692a56c43455f2b14"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/DeploymentStage.prod": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "deployment": "*"
+            }
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/DeploymentStage.prod/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIDeploymentStageprodF6511BE6"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Endpoint": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIEndpoint2C3EB1D9"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/OPTIONS": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "resource": "*",
+              "httpMethod": "*",
+              "integration": "*",
+              "options": {
+                "authorizer": {
+                  "authorizerId": "*",
+                  "authorizationType": "*"
+                },
+                "apiKeyRequired": false,
+                "authorizationType": "*",
+                "methodResponses": [
+                  {
+                    "statusCode": "*",
+                    "responseParameters": "*"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addMethodResponse": [
+                {
+                  "statusCode": "*",
+                  "responseParameters": "*"
+                }
+              ]
+            }
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIOPTIONS97722FA8"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/GET": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "resource": "*",
+              "httpMethod": "*",
+              "integration": "*",
+              "options": "*"
+            }
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/GET/ApiPermission.AgrotrackIacStackAgroTrackAPI1B151262.GET..": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIGETApiPermissionAgrotrackIacStackAgroTrackAPI1B151262GETBBC91580"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/GET/ApiPermission.Test.AgrotrackIacStackAgroTrackAPI1B151262.GET..": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIGETApiPermissionTestAgrotrackIacStackAgroTrackAPI1B151262GETAC8DB632"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIGET259F9A97"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/POST": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "resource": "*",
+              "httpMethod": "*",
+              "integration": "*",
+              "options": "*"
+            }
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/POST/ApiPermission.AgrotrackIacStackAgroTrackAPI1B151262.POST..": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIPOSTApiPermissionAgrotrackIacStackAgroTrackAPI1B151262POST8529BF4C"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/POST/ApiPermission.Test.AgrotrackIacStackAgroTrackAPI1B151262.POST..": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIPOSTApiPermissionTestAgrotrackIacStackAgroTrackAPI1B151262POST39B36F80"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIPOST541C629E"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/submit": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "parent": "*",
+              "pathPart": "*"
+            }
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/submit/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIsubmitFCF1F769"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/submit/OPTIONS": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "resource": "*",
+              "httpMethod": "*",
+              "integration": "*",
+              "options": {
+                "authorizer": {
+                  "authorizerId": "*",
+                  "authorizationType": "*"
+                },
+                "apiKeyRequired": false,
+                "authorizationType": "*",
+                "methodResponses": [
+                  {
+                    "statusCode": "*",
+                    "responseParameters": "*"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addMethodResponse": [
+                {
+                  "statusCode": "*",
+                  "responseParameters": "*"
+                }
+              ]
+            }
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/submit/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIsubmitOPTIONS478B5A78"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/submit/POST": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "resource": "*",
+              "httpMethod": "*",
+              "integration": "*",
+              "options": {
+                "authorizationType": "*"
+              }
+            }
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/submit/POST/ApiPermission.AgrotrackIacStackAgroTrackAPI1B151262.POST..submit": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIsubmitPOSTApiPermissionAgrotrackIacStackAgroTrackAPI1B151262POSTsubmit2F973EF3"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/submit/POST/ApiPermission.Test.AgrotrackIacStackAgroTrackAPI1B151262.POST..submit": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIsubmitPOSTApiPermissionTestAgrotrackIacStackAgroTrackAPI1B151262POSTsubmitFDA0D4AC"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/submit/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIsubmitPOST18C176A3"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/submit/GET": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "resource": "*",
+              "httpMethod": "*",
+              "integration": "*",
+              "options": {
+                "authorizationType": "*"
+              }
+            }
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/submit/GET/ApiPermission.AgrotrackIacStackAgroTrackAPI1B151262.GET..submit": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIsubmitGETApiPermissionAgrotrackIacStackAgroTrackAPI1B151262GETsubmit1D80F5D6"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/submit/GET/ApiPermission.Test.AgrotrackIacStackAgroTrackAPI1B151262.GET..submit": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIsubmitGETApiPermissionTestAgrotrackIacStackAgroTrackAPI1B151262GETsubmit93196599"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPI/Default/submit/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIsubmitGET7E29E445"
+          }
+        ],
+        "/AgrotrackIacStack/AgroTrackAPIEndpoint": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AgroTrackAPIEndpoint"
+          }
+        ],
+        "/AgrotrackIacStack/UserPoolId": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UserPoolId"
+          }
+        ],
+        "/AgrotrackIacStack/UserPoolClientId": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UserPoolClientId"
+          }
+        ],
+        "/AgrotrackIacStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/AgrotrackIacStack/CDKMetadata/Condition": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadataAvailable"
+          }
+        ],
+        "/AgrotrackIacStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/AgrotrackIacStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "AgrotrackIacStack"
+    },
+    "Tree": {
+      "type": "cdk:tree",
+      "properties": {
+        "file": "tree.json"
+      }
+    }
+  },
+  "minimumCliVersion": "2.1019.2"
+}

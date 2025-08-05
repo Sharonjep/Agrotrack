@@ -1,0 +1,34 @@
+{
+  "version": "44.0.0",
+  "files": {
+    "2ee830a4e1e222fc09d6ac6dca67202cc36c546f8af8133a6464e146b0bb11bb": {
+      "displayName": "AgroTrackLambda/Code",
+      "source": {
+        "path": "asset.2ee830a4e1e222fc09d6ac6dca67202cc36c546f8af8133a6464e146b0bb11bb",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "current_account-current_region": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+          "objectKey": "2ee830a4e1e222fc09d6ac6dca67202cc36c546f8af8133a6464e146b0bb11bb.zip",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+        }
+      }
+    },
+    "912c35bdf49df864c03c05bcaa8bdea2adcb25b5ac97e9204067f1bd4f90cb4b": {
+      "displayName": "AgrotrackIacStack Template",
+      "source": {
+        "path": "AgrotrackIacStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "current_account-current_region": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+          "objectKey": "912c35bdf49df864c03c05bcaa8bdea2adcb25b5ac97e9204067f1bd4f90cb4b.json",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}
