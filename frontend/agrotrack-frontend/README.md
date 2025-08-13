@@ -32,6 +32,9 @@ AgroTrack is a smart farming solution that allows farmers, researchers, and agri
 4. A dedicated Lambda function generates and uploads CSV reports to S3.
 5. Users can download the CSV directly via the dashboard.
 
+
+Live Demo
+Check out the live AgroTrack dashboard here: [AgroTrack Live]http://agrotrack-frontend.s3-website-us-west-2.amazonaws.com
 ---
 
 ##  Project Structure
