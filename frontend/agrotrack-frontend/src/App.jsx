@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import iotImage from './img/iot-image.jpeg';
@@ -12,7 +12,8 @@ import {
   CartesianGrid,
   Tooltip,
   Legend,
-  ResponsiveContainer
+  ResponsiveContainer,
+  Scatter
 } from 'recharts';
 
 const App = () => {
@@ -24,15 +25,27 @@ const App = () => {
 
   const [message, setMessage] = useState(null);
   const [sensorData, setSensorData] = useState([]);
+  const [summary, setSummary] = useState({
+    avgTemp: 0,
+    avgHumidity: 0,
+    total: 0,
+    anomalies: 0,
+    activeSensors: 0,
+    lastUpdate: '-',
+  });
+  const [isLive, setIsLive] = useState(false);
 
   const apiUrl = 'https://jrf1thlbf6.execute-api.us-west-2.amazonaws.com/prod/submit';
+  const getBaseUrl = () => apiUrl.replace('/submit', '');
 
+  
   const getPredictedRisk = (temperature, humidity) => {
     if (temperature > 30 && humidity < 40) return 'High';
     if (temperature < 15 && humidity > 85) return 'Moderate';
     return 'Low';
   };
 
+  
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -58,7 +71,7 @@ const App = () => {
             : ' Data saved successfully!',
         });
         setFormData({ sensor_id: '', temperature: '', humidity: '' });
-        fetchSensorData();
+        await fetchSensorData(); 
       } else {
         setMessage({ type: 'danger', text: result.error || '❌ Failed to save data.' });
       }
@@ -67,15 +80,16 @@ const App = () => {
     }
   };
 
+  
   const fetchSensorData = async () => {
     try {
-      const res = await fetch(apiUrl.replace('/submit', ''), {
+      const res = await fetch(getBaseUrl(), {
         method: 'GET',
         headers: { 'Content-Type': 'application/json' },
       });
 
       const result = await res.json();
-      const formatted = (result.data || []).map((entry) => {
+      const rows = (result.data || []).map((entry, idx) => {
         const anomaly = entry.anomaly === 'True' || entry.anomaly === true;
         const ml_risk = getPredictedRisk(
           parseFloat(entry.temperature),
@@ -83,22 +97,68 @@ const App = () => {
         );
         return {
           ...entry,
-          timestamp: new Date(entry.timestamp).toISOString(),
+          id: entry.id || entry._id || idx,
+          sensor_id: entry.sensor_id || entry.sensorId || entry.sensor || 'unknown',
+          temperature: Number(entry.temperature),
+          humidity: Number(entry.humidity),
           anomaly,
-          ml_risk,
+          ml_risk, 
+          timestamp: entry.timestamp ? new Date(entry.timestamp).toISOString() : new Date().toISOString(),
         };
       });
-      setSensorData(formatted);
+
+     
+      rows.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+      setSensorData(rows);
+
+     
+      computeSummary(rows);
     } catch (err) {
       console.error('Failed to fetch sensor data:', err);
     }
+  };
+
+  const computeSummary = (rows) => {
+    if (!rows || rows.length === 0) {
+      setSummary({
+        avgTemp: 0,
+        avgHumidity: 0,
+        total: 0,
+        anomalies: 0,
+        activeSensors: 0,
+        lastUpdate: '-',
+      });
+      setIsLive(false);
+      return;
+    }
+
+    const total = rows.length;
+    const avgTemp = (rows.reduce((s, r) => s + (Number(r.temperature) || 0), 0) / total) || 0;
+    const avgHumidity = (rows.reduce((s, r) => s + (Number(r.humidity) || 0), 0) / total) || 0;
+    const anomalies = rows.filter(r => r.anomaly === true).length;
+    const activeSensors = new Set(rows.map(r => r.sensor_id)).size;
+    const latest = rows[rows.length - 1];
+    const lastUpdate = new Date(latest.timestamp).toLocaleString();
+
+    setSummary({
+      avgTemp: Number(avgTemp.toFixed(1)),
+      avgHumidity: Number(avgHumidity.toFixed(1)),
+      total,
+      anomalies,
+      activeSensors,
+      lastUpdate,
+    });
+
+    const now = Date.now();
+    const latestTs = new Date(latest.timestamp).getTime();
+    setIsLive(now - latestTs < 30000);
   };
 
  
   const handleDownloadCSV = async () => {
     try {
       const response = await axios.get(
-        'https://jrf1thlbf6.execute-api.us-west-2.amazonaws.com/prod?export=csv'
+        `${getBaseUrl()}?export=csv`
       );
       const { download_url } = response.data;
       if (download_url) {
@@ -112,13 +172,53 @@ const App = () => {
     }
   };
 
+  
+  const intervalRef = useRef(null);
   useEffect(() => {
     fetchSensorData();
+    intervalRef.current = setInterval(fetchSensorData, 10000); // 10s
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+   
   }, []);
+
+ 
+  const generateInsight = (latest) => {
+    if (!latest) return { text: "No sensor data available yet.", level: "info" };
+
+    const temp = Number(latest.temperature || 0);
+    const hum = Number(latest.humidity || 0);
+
+    if (hum < 30) {
+      return { text: "Soil moisture is low — consider irrigating within 3 hours.", level: "warning" };
+    }
+    if (hum > 85) {
+      return { text: "High humidity detected — risk of fungal disease. Inspect crop.", level: "danger" };
+    }
+    if (temp > 35) {
+      return { text: "High temperature detected — consider shading or cooling measures.", level: "warning" };
+    }
+    if (temp < 5) {
+      return { text: "Low temperature — frost risk. Protect sensitive crops.", level: "warning" };
+    }
+
+    return { text: "Sensor readings are within normal ranges.", level: "success" };
+  };
+
+  
+  const chartData = sensorData.length > 0 ? sensorData.slice(-20).map((d) => ({
+    ...d,
+    
+  })) : [];
+
+  const highAnomalies = chartData.filter(d => d.ml_risk === 'High' || d.ml_risk === 'high');
+  const moderateAnomalies = chartData.filter(d => d.ml_risk === 'Moderate' || d.ml_risk === 'moderate');
 
   return (
     <Router>
       <div className="app-container text-white">
+       
         {[...Array(7)].map((_, i) => (
           <div
             key={i}
@@ -131,7 +231,7 @@ const App = () => {
           ></div>
         ))}
 
-        {/* Navbar */}
+       
         <nav className="navbar navbar-dark bg-success">
           <div className="container-fluid">
             <Link to="/" className="navbar-brand fw-bold fs-4 m-0">
@@ -145,7 +245,7 @@ const App = () => {
         </nav>
 
         <Routes>
-         
+          
           <Route
             path="/"
             element={
@@ -187,11 +287,52 @@ const App = () => {
             }
           />
 
-        
+          
           <Route
             path="/dashboard"
             element={
               <div className="container mt-4">
+                
+                <div className="row mb-4">
+                  <div className="col-12 col-sm-6 col-md-3 mb-3">
+                    <div className="card summary-card p-3 text-center">
+                      <h6>Average Temp</h6>
+                      <div className="display-6 text-danger">{summary.avgTemp}°C</div>
+                      <small className="text-muted">Across all sensors</small>
+                    </div>
+                  </div>
+
+                  <div className="col-md-3">
+                    <div className="card summary-card p-3 text-center">
+                      <h6>Average Humidity</h6>
+                      <div className="display-6 text-primary">{summary.avgHumidity}%</div>
+                      <small className="text-muted">Across all sensors</small>
+                    </div>
+                  </div>
+
+                  <div className="col-md-3">
+                    <div className="card summary-card p-3 text-center">
+                      <h6>Active Sensors</h6>
+                      <div className="display-6 text-success">{summary.activeSensors}</div>
+                      <small className="text-muted">Unique sensor IDs</small>
+                    </div>
+                  </div>
+
+                  <div className="col-md-3">
+                    <div className="card summary-card p-3 text-center">
+                      <h6>Last Update <span style={{marginLeft:8}}>{isLive ? <span className="live-dot" title="Live"></span> : null}</span></h6>
+                      <div className="text-muted small">{summary.lastUpdate}</div>
+                      <small className="text-muted">Latest reading</small>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Insight Card */}
+                <div className="mb-4">
+                  <InsightBox latest={sensorData.length ? sensorData[sensorData.length - 1] : null} />
+                </div>
+
+                {/* Submit form (unchanged) */}
                 <div className="card glass-card p-4 mb-4">
                   <h4 className="text-center mb-3">Submit Sensor Data</h4>
                   {message && <div className={`alert alert-${message.type}`}>{message.text}</div>}
@@ -203,6 +344,7 @@ const App = () => {
                   </form>
                 </div>
 
+                {/* Table unchanged (keeps existing look) */}
                 <div className="card glass-card p-3 mb-4">
                   <h5 className="text-center mb-3">Sensor Data Records</h5>
                   <div className="table-responsive">
@@ -219,7 +361,7 @@ const App = () => {
                       </thead>
                       <tbody>
                         {sensorData.length > 0 ? (
-                          sensorData.map((entry) => (
+                          sensorData.slice().reverse().map((entry) => (
                             <tr key={entry.id}>
                               <td>{entry.sensor_id}</td>
                               <td>{entry.temperature}</td>
@@ -237,18 +379,22 @@ const App = () => {
                   </div>
                 </div>
 
+                {/* Trends chart with anomaly markers */}
                 <div className="card glass-card p-4 mb-5">
                   <h4 className="text-center mb-3">Sensor Trends</h4>
-                  {sensorData.length > 0 ? (
+                  {chartData.length > 0 ? (
                     <ResponsiveContainer width="100%" height={300}>
-                      <LineChart data={sensorData.slice(-10)} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+                      <LineChart data={chartData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="timestamp" tickFormatter={(tick) => new Date(tick).toLocaleTimeString()} />
                         <YAxis />
-                        <Tooltip />
+                        <Tooltip labelFormatter={(label) => new Date(label).toLocaleString()} />
                         <Legend />
-                        <Line type="monotone" dataKey="temperature" stroke="#ff7300" name="Temperature (°C)" />
-                        <Line type="monotone" dataKey="humidity" stroke="#387908" name="Humidity (%)" />
+                        <Line type="monotone" dataKey="temperature" stroke="#ff7300" name="Temperature (°C)" dot={false} />
+                        <Line type="monotone" dataKey="humidity" stroke="#387908" name="Humidity (%)" dot={false} />
+                        {/* Anomaly scatter markers (temperature-based) */}
+                        <Scatter data={highAnomalies} fill="red" line shape="circle" />
+                        <Scatter data={moderateAnomalies} fill="yellow" line shape="circle" />
                       </LineChart>
                     </ResponsiveContainer>
                   ) : (
@@ -258,7 +404,7 @@ const App = () => {
 
                 <div className="text-center mb-5">
                   <button onClick={handleDownloadCSV} className="btn btn-outline-success">
-                     Download Sensor Data CSV
+                    Download Sensor Data CSV
                   </button>
                 </div>
               </div>
@@ -269,7 +415,7 @@ const App = () => {
         <footer className="bg-success text-white text-center py-3 mt-5">
           <div className="container">
             <p className="mb-1">
-              © 2025 AgroTrack | Developed by <strong>Sharon Jepngetich</strong> 💻
+              © 2025 AgroTrack | Developed by <strong>Sharon Jepngetich</strong>
             </p>
             <div>
               <a href="https://github.com/Sharonjep" target="_blank" rel="noopener noreferrer" className="text-white text-decoration-none me-3">🌐 GitHub</a>
@@ -279,6 +425,29 @@ const App = () => {
         </footer>
       </div>
     </Router>
+  );
+};
+
+
+const InsightBox = ({ latest }) => {
+  const insight = (latest) ? (() => {
+    const temp = Number(latest.temperature || 0);
+    const hum = Number(latest.humidity || 0);
+    if (hum < 30) return { text: "Soil moisture is low — consider irrigating within 3 hours.", level: "warning" };
+    if (hum > 85) return { text: "High humidity detected — risk of fungal disease. Inspect crop.", level: "danger" };
+    if (temp > 35) return { text: "High temperature detected — consider shading or cooling measures.", level: "warning" };
+    if (temp < 5) return { text: "Low temperature — frost risk. Protect sensitive crops.", level: "warning" };
+    return { text: "Sensor readings are within normal ranges.", level: "success" };
+  })() : { text: "No sensor data available yet.", level: "info" };
+
+  const cls = insight.level === 'danger' ? 'bg-danger text-white' : insight.level === 'warning' ? 'bg-warning' : insight.level === 'success' ? 'bg-success text-white' : 'bg-light';
+
+  return (
+    <div className={`card p-3 ${cls}`}>
+      <h6 className="mb-2">AI Insight</h6>
+      <p className="mb-0">{insight.text}</p>
+      {latest && <small className="d-block mt-2 text-muted">Last: {latest.sensor_id} — {latest.temperature}°C / {latest.humidity}% at {new Date(latest.timestamp).toLocaleString()}</small>}
+    </div>
   );
 };
 
